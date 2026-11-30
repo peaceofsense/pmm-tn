@@ -1,2 +1,2 @@
-# pmm-chennai
-Power Market Modelling for the Chennai Metropolitan Area
+# pmm-tn
+Power Market Modelling for Tamil Nadu
