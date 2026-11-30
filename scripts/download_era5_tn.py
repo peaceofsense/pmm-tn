@@ -36,17 +36,14 @@ FEATURES = ["wind", "influx"]  # Exactly what Atlite needs for Wind + PV
 logger.info(f"Starting ERA5 download pipeline for Year: {YEAR}")
 logger.info(f"Bounds: Lon [{x_slice.start}, {x_slice.stop}], Lat [{y_slice.start}, {y_slice.stop}]")
 
-# 2. Download Month-by-Month
-for month in range(1, 13):
-    time_str = f"{YEAR}-{month:02d}"
-    out_file = os.path.join(DATA_RAW, f"era5-{time_str}-TN.nc")
-    
-    if os.path.exists(out_file):
-        logger.info(f"Month {time_str} already exists at {out_file}. Skipping.")
-        continue
-    
-    logger.info(f"===> Starting download for Month: {time_str}")
-    
+# 2. Download Whole Year
+time_str = str(YEAR)
+out_file = os.path.join(DATA_RAW, f"era5-{time_str}-TN.nc")
+
+if os.path.exists(out_file):
+    logger.info(f"Year {time_str} already exists at {out_file}. Skipping.")
+else:
+    logger.info(f"===> Starting download for Year: {time_str}")
     success = False
     attempts = 0
     max_attempts = 10  # Retry on transient CDS errors
@@ -77,8 +74,7 @@ for month in range(1, 13):
             if os.path.exists(out_file):
                 os.remove(out_file)  # Clean up partial / corrupted file
             
-            # Wait 5 minutes before retrying if CDS server was busy
             logger.info("Waiting 300 seconds before retrying...")
             time.sleep(300)
 
-logger.info("All months finished successfully!")
+logger.info("Finished successfully!")
