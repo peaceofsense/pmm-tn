@@ -30,7 +30,7 @@ buffer = 0.25
 x_slice = slice(minx - buffer, maxx + buffer)
 y_slice = slice(miny - buffer, maxy + buffer)
 
-YEAR = 2025
+YEAR = 2026
 FEATURES = ["wind", "influx"]  # Exactly what Atlite needs for Wind + PV
 
 logger.info(f"Starting ERA5 download pipeline for Year: {YEAR}")
