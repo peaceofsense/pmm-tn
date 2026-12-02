@@ -7,7 +7,7 @@ from tqdm import tqdm
 
 START = date(2025, 1, 1)
 END = date(2025, 12, 31)
-OUTPUT = Path(__file__).resolve().parent.parent / 'data' / 'raw' / 'hydro'
+OUTPUT = Path(__file__).resolve().parent.parent / 'data' / 'raw' / 'hydro-gen-CEA-daily-2025'
 BASE_URL = 'https://npp.gov.in/public-reports/cea/daily/dgr'
 XLS_SIGNATURE = bytes.fromhex('D0CF11E0A1B11AE1')
 
